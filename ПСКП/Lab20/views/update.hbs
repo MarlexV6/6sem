@@ -1,0 +1,48 @@
+<h1>Редактировать контакт</h1>
+
+<div class="contacts-list">
+    {{#each contacts}}
+        <div class="contact-row disabled">
+            {{name}} — {{phone}}
+        </div>
+    {{/each}}
+</div>
+
+<form action="/update" method="POST" class="form-update">
+    <input type="hidden" name="id" value="{{contact.id}}">
+    <input type="text" name="name" value="{{contact.name}}" id="edit-name" required>
+    <input type="text" name="phone" value="{{contact.phone}}" id="edit-phone" required>
+    <button type="submit">Изменить</button>
+    <button type="submit" id="delete-btn" formaction="/Delete" formmethod="POST">Удалить</button>
+</form>
+
+<div class="actions">
+    {{{cancelButton '/'}}}
+</div>
+
+<script>
+    const nameInput = document.getElementById('edit-name');
+    const phoneInput = document.getElementById('edit-phone');
+    const deleteBtn = document.getElementById('delete-btn');
+    
+
+    const originalName = nameInput.value;
+    const originalPhone = phoneInput.value;
+
+    function checkInput() {
+
+        const isModified = (nameInput.value !== originalName) || (phoneInput.value !== originalPhone);
+        
+        if (isModified) {
+            deleteBtn.disabled = true;
+        } else {
+            deleteBtn.disabled = false;
+        }
+    }
+
+    nameInput.addEventListener('input', checkInput);
+    phoneInput.addEventListener('input', checkInput);
+    
+    // Инициализация
+    checkInput();
+</script>

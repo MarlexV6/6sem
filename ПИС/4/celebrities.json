@@ -1,0 +1,20 @@
+[
+  {
+    "id": 2,
+    "fullName": "Benedict Cumberbatch",
+    "nationality": "UK",
+    "reqPhotoPath": "/img/benedict.jpg"
+  },
+  {
+    "id": 3,
+    "fullName": "Bingus Bingusovich",
+    "nationality": "kazah",
+    "reqPhotoPath": ""
+  },
+  {
+    "id": 4,
+    "fullName": "MAasdA",
+    "nationality": "ASD",
+    "reqPhotoPath": ""
+  }
+]

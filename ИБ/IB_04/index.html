@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лаб. работа №2: Шифр Порты и Цезаря</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: #e9eef3;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 30px 20px;
+        }
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .cipher-block {
+            flex: 1;
+            min-width: 450px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 20px 24px 28px;
+            border: 1px solid #cfdfed;
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 1.7rem;
+            color: #1f4e6e;
+            border-left: 5px solid #2c7da0;
+            padding-left: 18px;
+        }
+        .sub {
+            color: #2c6979;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #cbdde6;
+            padding-bottom: 8px;
+        }
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border: 1px solid #b9cfdf;
+            border-radius: 18px;
+            resize: vertical;
+            margin: 10px 0 12px;
+        }
+        button {
+            background: #2c7da0;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-right: 12px;
+            margin-bottom: 12px;
+        }
+        .btn-outline {
+            background: #e2eaf1;
+            color: #1f5068;
+            border: 1px solid #b9cad6;
+        }
+        .result-box {
+            background: #f4f9fe;
+            border-radius: 20px;
+            padding: 14px 18px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            border-left: 5px solid #2c7da0;
+            margin-top: 12px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .note {
+            font-size: 0.7rem;
+            background: #f0f6fa;
+            padding: 6px 12px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .flex-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 6px;
+        }
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #cbdde6;
+        }
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            color: #5f7f9a;
+        }
+        .tab-btn.active {
+            color: #1f6e8c;
+            border-bottom: 2px solid #2c7da0;
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <!-- ШИФР ПОРТЫ -->
+    <div class="cipher-block">
+        <h2>📘 Шифр Порты</h2>
+        <div class="sub">биграмма → 3 цифры · автоподгонка исходной длины</div>
+
+        <label>📝 Исходный текст:</label>
+        <textarea id="portInput" rows="5">Арктика — один из самых суровых и загадочных регионов нашей планеты. Её бескрайние ледяные просторы, экстремальные климатические условия и уникальная природа всегда привлекали исследователей, путешественников и учёных.</textarea>
+
+        <div class="flex-btns">
+            <button id="portEncryptBtn">🔐 Зашифровать</button>
+            <button id="portDecryptBtn" class="btn-outline">🔓 Расшифровать</button>
+        </div>
+
+        <label>📌 Результат:</label>
+        <div id="portResult" class="result-box">—</div>
+        <div class="note">✅ Расшифровка автоматически убирает лишнюю конечную «а», чтобы вернуть исходную длину слов.</div>
+    </div>
+
+    <!-- ШИФР ЦЕЗАРЯ -->
+    <div class="cipher-block">
+        <h2>🔑 Шифр Цезаря</h2>
+        <div class="sub">ключ: <strong>МОЙСИНОВИЧ</strong></div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="encrypt">Зашифрование</button>
+            <button class="tab-btn" data-tab="decrypt">Расшифрование</button>
+        </div>
+
+        <div id="caesarEncryptPanel">
+            <label>📄 Открытый текст:</label>
+            <textarea id="caesarPlainText" rows="5">Арктика — один из самых суровых и загадочных регионов нашей планеты. Её бескрайние ледяные просторы, экстремальные климатические условия и уникальная природа всегда привлекали исследователей, путешественников и учёных.</textarea>
+            <button id="doEncrypt">Зашифровать</button>
+            <label>🔒 Шифртекст:</label>
+            <div id="caesarEncryptResult" class="result-box"></div>
+        </div>
+
+        <div id="caesarDecryptPanel" style="display: none;">
+            <label>🔐 Шифртекст:</label>
+            <textarea id="caesarCipherText" rows="5" placeholder="Введите зашифрованный текст..."></textarea>
+            <button id="doDecrypt">Расшифровать</button>
+            <label>📖 Расшифрованный текст:</label>
+            <div id="caesarDecryptResult" class="result-box"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script>
+    const FULL_RUS = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+    const ALPH = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+    const N = 32;
+
+    let lastPortTime = 0;
+    let lastCaesarTime = 0;
+
+    function isRusLetter(ch) {
+        let u = ch.toUpperCase();
+        return u === 'Ё' || FULL_RUS.includes(u);
+    }
+    function normLetter(ch) {
+        let u = ch.toUpperCase();
+        return u === 'Ё' ? 'Е' : u;
+    }
+    function getIdx(letter) {
+        let idx = ALPH.indexOf(letter);
+        return idx === -1 && letter === 'Ё' ? ALPH.indexOf('Е') : idx;
+    }
+    function getLetter(idx) {
+        return idx >= 0 && idx < N ? ALPH[idx] : '?';
+    }
+
+    // ========== ПОДСЧЁТ СИМВОЛОВ ==========
+    function calculateStats(text) {
+        let total = text.length;
+        let letters = 0, digits = 0, spaces = 0, punctuation = 0;
+        const freq = {};
+
+        for (let ch of text) {
+            if (isRusLetter(ch)) {
+                letters++;
+                const norm = normLetter(ch);
+                freq[norm] = (freq[norm] || 0) + 1;
+            } else if (/[0-9]/.test(ch)) {
+                digits++;
+                freq[ch] = (freq[ch] || 0) + 1;
+            } else if (ch === ' ' || ch === '\n' || ch === '\t') {
+                spaces++;
+            } else if (/[.,!?;:"—–\-()«»]/.test(ch)) {
+                punctuation++;
+            }
+        }
+        return { total, letters, digits, spaces, punctuation, freq };
+    }
+
+    // ========== ШИФР ПОРТЫ ==========
+    function encryptPort(text) {
+        const start = performance.now();
+        let result = "", buffer = [];
+        for (let ch of text) {
+            if (isRusLetter(ch)) {
+                buffer.push(normLetter(ch));
+                if (buffer.length === 2) {
+                    let num = (getIdx(buffer[0]) * N + getIdx(buffer[1])) + 1;
+                    result += num.toString().padStart(3, '0');
+                    buffer = [];
+                }
+            } else {
+                if (buffer.length === 1) {
+                    let num = (getIdx(buffer[0]) * N + getIdx('А')) + 1;
+                    result += num.toString().padStart(3, '0');
+                    buffer = [];
+                }
+                result += ch;
+            }
+        }
+        if (buffer.length === 1) {
+            let num = (getIdx(buffer[0]) * N + getIdx('А')) + 1;
+            result += num.toString().padStart(3, '0');
+        }
+        lastPortTime = performance.now() - start;
+        return result;
+    }
+
+    function decryptPort(cipher) {
+        const start = performance.now();
+        let result = "", i = 0;
+        while (i < cipher.length) {
+            if (i + 2 < cipher.length && /^\d{3}$/.test(cipher.substr(i, 3))) {
+                let num = parseInt(cipher.substr(i, 3), 10);
+                if (num >= 1 && num <= N * N) {
+                    let z = num - 1;
+                    let row = Math.floor(z / N);
+                    let col = z % N;
+                    result += getLetter(row) + getLetter(col);
+                    i += 3;
+                    continue;
+                }
+            }
+            result += cipher[i];
+            i++;
+        }
+       
+        let words = result.split(/(\s+|[.,!?;:—\-()])/);
+        for (let w = 0; w < words.length; w++) {
+            let word = words[w];
+            if (/^[А-Яа-яЁё]+$/.test(word) && word.length > 1 && word.endsWith('А')) {
+                if (word.length % 2 === 0) {
+                    words[w] = word.slice(0, -1);
+                }
+            }
+        }
+        result = words.join('');
+       
+        let lower = "";
+        for (let ch of result) {
+            if (ch === 'Ё' || ch === 'ё') lower += 'ё';
+            else lower += isRusLetter(ch) ? ch.toLowerCase() : ch;
+        }
+        lastPortTime = performance.now() - start;
+        return lower;
+    }
+
+    // ========== ШИФР ЦЕЗАРЯ ==========
+    const KEYWORD = "МОЙСИНОВИЧ";
+    function buildSubstTable() {
+        let seen = [];
+        for (let ch of KEYWORD) {
+            let n = normLetter(ch);
+            if (!seen.includes(n) && isRusLetter(n)) seen.push(n);
+        }
+        for (let ch of ALPH) if (!seen.includes(ch)) seen.push(ch);
+        return seen;
+    }
+    const SUBST = buildSubstTable();
+
+    function cipherChar(ch) {
+        let idx = getIdx(ch);
+        return idx >= 0 ? SUBST[idx] : ch;
+    }
+    function decipherChar(ch) {
+        let pos = SUBST.indexOf(ch);
+        return pos >= 0 ? getLetter(pos) : ch;
+    }
+
+    function encryptCaesar(text) {
+        const start = performance.now();
+        let out = "";
+        for (let ch of text) {
+            if (isRusLetter(ch)) {
+                let subst = cipherChar(normLetter(ch));
+                out += (ch === ch.toLowerCase()) ? subst.toLowerCase() : subst;
+            } else out += ch;
+        }
+        lastCaesarTime = performance.now() - start;
+        return out;
+    }
+
+    function decryptCaesar(text) {
+        const start = performance.now();
+        let out = "";
+        for (let ch of text) {
+            if (isRusLetter(ch)) {
+                let restored = decipherChar(normLetter(ch));
+                out += (ch === ch.toLowerCase()) ? restored.toLowerCase() : restored;
+            } else out += ch;
+        }
+        lastCaesarTime = performance.now() - start;
+        return out;
+    }
+
+    // ========== UI ==========
+    document.addEventListener("DOMContentLoaded", () => {
+        let chartInstance = null;
+
+        // Порты
+        const portInput = document.getElementById("portInput");
+        const portResult = document.getElementById("portResult");
+
+        document.getElementById("portEncryptBtn").onclick = () => {
+            portResult.innerText = encryptPort(portInput.value);
+        };
+
+        document.getElementById("portDecryptBtn").onclick = () => {
+            let data = portResult.innerText === "—" ? portInput.value : portResult.innerText;
+            portResult.innerText = decryptPort(data);
+        };
+
+        // Кнопка Подсчёт для Порты
+        const portStatsBtn = document.createElement("button");
+        portStatsBtn.textContent = "📊 Подсчёт";
+        portStatsBtn.style.background = "#1f7a9c";
+        portStatsBtn.onclick = () => showStats("port");
+        document.querySelector(".flex-btns").appendChild(portStatsBtn);
+
+        // Цезарь — вкладки
+        const tabs = document.querySelectorAll(".tab-btn");
+        const encPanel = document.getElementById("caesarEncryptPanel");
+        const decPanel = document.getElementById("caesarDecryptPanel");
+
+        tabs.forEach(btn => {
+            btn.onclick = () => {
+                tabs.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                encPanel.style.display = btn.dataset.tab === "encrypt" ? "block" : "none";
+                decPanel.style.display = btn.dataset.tab === "decrypt" ? "block" : "none";
+            };
+        });
+
+        // Кнопки Цезаря
+        document.getElementById("doEncrypt").onclick = () => {
+            document.getElementById("caesarEncryptResult").innerText = encryptCaesar(document.getElementById("caesarPlainText").value);
+        };
+
+        document.getElementById("doDecrypt").onclick = () => {
+            document.getElementById("caesarDecryptResult").innerText = decryptCaesar(document.getElementById("caesarCipherText").value);
+        };
+
+        // Кнопка Подсчёт для Цезаря
+        const caesarStatsBtn = document.createElement("button");
+        caesarStatsBtn.textContent = "📊 Подсчёт";
+        caesarStatsBtn.style.background = "#1f7a9c";
+        caesarStatsBtn.onclick = () => showStats("caesar");
+        document.querySelector(".cipher-block:last-child").appendChild(caesarStatsBtn);
+
+        // Общая функция показа статистики + времени
+        function showStats(type) {
+            let text, time;
+            if (type === "port") {
+                text = portResult.innerText === "—" ? portInput.value : portResult.innerText;
+                time = lastPortTime;
+            } else {
+                const isEncrypt = encPanel.style.display !== "none";
+                text = isEncrypt 
+                    ? (document.getElementById("caesarEncryptResult").innerText || document.getElementById("caesarPlainText").value)
+                    : (document.getElementById("caesarDecryptResult").innerText || document.getElementById("caesarCipherText").value);
+                time = lastCaesarTime;
+            }
+
+            const stats = calculateStats(text);
+
+            let html = `
+                <div style="background:#f0f7fc; padding:14px; border-radius:12px; margin:15px 0 10px;">
+                    <strong>Подсчёт символов:</strong><br><br>
+                    Всего символов: <strong>${stats.total}</strong><br>
+                    ${stats.letters ? `Русских букв: <strong>${stats.letters}</strong><br>` : ''}
+                    ${stats.digits ? `Цифр: <strong>${stats.digits}</strong><br>` : ''}
+                    Пробелов: <strong>${stats.spaces}</strong><br>
+                    Знаков препинания: <strong>${stats.punctuation}</strong><br><br>
+                    <strong style="color:#2c7da0;">Время выполнения: ${time.toFixed(2)} мс</strong>
+                </div>
+                <canvas id="freqChart${type}" height="320"></canvas>`;
+
+            let containerId = type === "port" ? "portStatsContainer" : "caesarStatsContainer";
+            let container = document.getElementById(containerId);
+            if (!container) {
+                container = document.createElement("div");
+                container.id = containerId;
+                if (type === "port") portResult.parentNode.appendChild(container);
+                else document.querySelector(".cipher-block:last-child").appendChild(container);
+            }
+            container.innerHTML = html;
+
+            if (chartInstance) chartInstance.destroy();
+
+            const labels = Object.keys(stats.freq).sort();
+            const values = labels.map(l => stats.freq[l]);
+
+            chartInstance = new Chart(document.getElementById(`freqChart${type}`), {
+                type: 'bar',
+                data: { 
+                    labels, 
+                    datasets: [{ 
+                        label: type === "port" ? 'Частота символов' : 'Частота букв', 
+                        data: values, 
+                        backgroundColor: '#2c7da0' 
+                    }] 
+                },
+                options: {
+                    responsive: true,
+                    plugins: { 
+                        title: { display: true, text: type === "port" ? 'Частота символов (Порта)' : 'Частота букв (Цезарь)' }, 
+                        legend: { display: false } 
+                    },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+
+        // Автозапуск
+        document.getElementById("portEncryptBtn").click();
+        document.getElementById("doEncrypt").click();
+    });
+</script>
+</body>
+</html>

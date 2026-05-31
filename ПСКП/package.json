@@ -1,0 +1,20 @@
+{
+  "name": "pskp",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "basic-auth": "^2.0.1",
+    "express": "^5.2.1",
+    "jsonrpc-server-http-nats": "^0.1.14",
+    "passport": "^0.7.0",
+    "passport-http": "^0.3.0",
+    "pg": "^8.20.0"
+  }
+}

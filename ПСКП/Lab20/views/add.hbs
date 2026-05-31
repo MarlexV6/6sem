@@ -1,0 +1,19 @@
+<h1>Добавить контакт</h1>
+
+<div class="contacts-list">
+    {{#each contacts}}
+        <div class="contact-row disabled"> <!-- заблокированная кнопка-строка -->
+            {{name}} — {{phone}}
+        </div>
+    {{/each}}
+</div>
+
+<form action="/Add" method="POST" class="form-add">
+    <input type="text" name="name" placeholder="Имя" required>
+    <input type="text" name="phone" placeholder="Телефон" required>
+    <button type="submit">Добавить</button>
+</form>
+
+<div class="actions">
+    {{{cancelButton '/'}}}
+</div>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enigma Вариант 7 - Частотный анализ</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f2f5;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .chart-container {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #1a1a2e;
+        }
+        .info {
+            background: #1a1a2e;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .variant-badge {
+            background: #e94560;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .encrypted-block {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #e94560;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="info">
+        <h1>🔄 Enigma Machine - Вариант 7</h1>
+        <p><span class="variant-badge">Beta | Gamma | V | B | Dunn | 0-2-2</span></p>
+        <p><strong>Исходное сообщение:</strong> SOSNOVETSMARIAIGOREVNA</p>
+        <p><strong>Настройки:</strong> Левый Beta (A) | Средний Gamma (C) | Правый V (C)</p>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="combinedChart"></canvas>
+    </div>
+
+    <div id="charts"></div>
+</div>
+
+<script>
+class EnigmaMachineVariant7 {
+    constructor() {
+        this.rotors = [
+            { wiring: "BDFHJLCPRTXVZNYEIWGAKMUSQO", notch: "V", position: 0 },
+            { wiring: "FSOKANUERHMBTIYCWLQPZXVGJD", notch: "E", position: 0 },
+            { wiring: "VZBRGITYUPSDNHLXAWMJQOFECK", notch: "Q", position: 0 }
+        ];
+        this.reflector = {
+            'A': 'R', 'B': 'D', 'C': 'O', 'E': 'J', 'F': 'N', 'G': 'T',
+            'H': 'K', 'I': 'V', 'L': 'M', 'P': 'W', 'Q': 'Z', 'S': 'X',
+            'U': 'Y', 'R': 'A', 'D': 'B', 'O': 'C', 'J': 'E', 'N': 'F',
+            'T': 'G', 'K': 'H', 'V': 'I', 'M': 'L', 'W': 'P', 'Z': 'Q',
+            'X': 'S', 'Y': 'U'
+        };
+    }
+
+    setPositions(l, m, r) {
+        this.rotors[0].position = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(l.toUpperCase());
+        this.rotors[1].position = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(m.toUpperCase());
+        this.rotors[2].position = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(r.toUpperCase());
+    }
+
+    rotateRotors() {
+        this.rotors[2].position = (this.rotors[2].position + 1) % 26;
+        if (this.rotors[2].position === "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(this.rotors[2].notch)) {
+            this.rotors[1].position = (this.rotors[1].position + 1) % 26;
+            if (this.rotors[1].position === "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(this.rotors[1].notch)) {
+                this.rotors[0].position = (this.rotors[0].position + 1) % 26;
+            }
+        }
+    }
+
+    encryptChar(c) {
+        c = c.toUpperCase();
+        if (!"ABCDEFGHIJKLMNOPQRSTUVWXYZ".includes(c)) return c;
+        
+        this.rotateRotors();
+        let signal = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(c);
+        
+        signal = this.rotors[0].wiring[(signal + this.rotors[0].position) % 26];
+        signal = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(signal);
+        
+        signal = this.rotors[1].wiring[(signal + this.rotors[1].position) % 26];
+        signal = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(signal);
+        
+        signal = this.rotors[2].wiring[(signal + this.rotors[2].position) % 26];
+        signal = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(signal);
+        
+        signal = this.reflector["ABCDEFGHIJKLMNOPQRSTUVWXYZ".charAt(signal)] || signal;
+        signal = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(signal);
+        
+        signal = (this.rotors[2].wiring.indexOf("ABCDEFGHIJKLMNOPQRSTUVWXYZ".charAt(signal)) - this.rotors[2].position + 26) % 26;
+        signal = (this.rotors[1].wiring.indexOf("ABCDEFGHIJKLMNOPQRSTUVWXYZ".charAt(signal)) - this.rotors[1].position + 26) % 26;
+        signal = (this.rotors[0].wiring.indexOf("ABCDEFGHIJKLMNOPQRSTUVWXYZ".charAt(signal)) - this.rotors[0].position + 26) % 26;
+        
+        return "ABCDEFGHIJKLMNOPQRSTUVWXYZ".charAt(signal);
+    }
+
+    encryptText(text) {
+        let result = '';
+        for (let c of text.toUpperCase()) {
+            result += this.encryptChar(c);
+        }
+        return result;
+    }
+}
+
+function calculateFrequencies(text) {
+    const freq = {};
+    for (let i = 0; i < 26; i++) {
+        freq[String.fromCharCode(65 + i)] = 0;
+    }
+    const letters = text.replace(/[^A-Z]/g, '');
+    for (let char of letters) {
+        freq[char]++;
+    }
+    const total = letters.length;
+    const percentages = {};
+    for (let char in freq) {
+        percentages[char] = total > 0 ? (freq[char] / total) * 100 : 0;
+    }
+    return percentages;
+}
+
+const message = "SOSNOVETSMARIAIGOREVNA";
+const testPositions = [
+    { name: "AAA (0-0-0)", l: 'A', m: 'A', r: 'A' },
+    { name: "ACC (0-2-2)", l: 'A', m: 'C', r: 'C' },
+    { name: "BBD (1-1-3)", l: 'B', m: 'B', r: 'D' },
+    { name: "XYZ", l: 'X', m: 'Y', r: 'Z' },
+    { name: "FGH", l: 'F', m: 'G', r: 'H' }
+];
+
+const results = [];
+
+for (let pos of testPositions) {
+    const enigma = new EnigmaMachineVariant7();
+    enigma.setPositions(pos.l, pos.m, pos.r);
+    const encrypted = enigma.encryptText(message);
+    results.push({
+        name: pos.name,
+        settings: `${pos.l}${pos.m}${pos.r}`,
+        text: encrypted,
+        frequencies: calculateFrequencies(encrypted)
+    });
+}
+
+const labels = Array.from({length: 26}, (_, i) => String.fromCharCode(65 + i));
+const colors = [
+    'rgba(255, 99, 132, 0.7)',
+    'rgba(54, 162, 235, 0.7)',
+    'rgba(255, 206, 86, 0.7)',
+    'rgba(75, 192, 192, 0.7)',
+    'rgba(153, 102, 255, 0.7)'
+];
+
+const ctx = document.getElementById('combinedChart').getContext('2d');
+const datasets = results.map((res, idx) => ({
+    label: res.name,
+    data: labels.map(l => res.frequencies[l]),
+    borderColor: colors[idx].replace('0.7', '1'),
+    backgroundColor: colors[idx],
+    tension: 0.1,
+    fill: false,
+    pointRadius: 3,
+    pointHoverRadius: 5
+}));
+
+new Chart(ctx, {
+    type: 'line',
+    data: { labels: labels, datasets: datasets },
+    options: {
+        responsive: true,
+        plugins: {
+            title: { display: true, text: 'Частотный анализ шифртекстов (Вариант 7)', font: { size: 16 } },
+            legend: { position: 'top' }
+        },
+        scales: {
+            y: { beginAtZero: true, title: { display: true, text: 'Частота (%)' } },
+            x: { title: { display: true, text: 'Буква' } }
+        }
+    }
+});
+
+const chartsDiv = document.getElementById('charts');
+for (let i = 0; i < results.length; i++) {
+    const res = results[i];
+    const div = document.createElement('div');
+    div.className = 'chart-container';
+    div.innerHTML = `
+        <h3>📊 ${res.name}</h3>
+        <div class="encrypted-block"><strong>Шифртекст:</strong> ${res.text}</div>
+        <canvas id="chart-${i}"></canvas>
+    `;
+    chartsDiv.appendChild(div);
+    
+    const canvas = document.getElementById(`chart-${i}`);
+    const ctxBar = canvas.getContext('2d');
+    new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: `Частота (%)`,
+                data: labels.map(l => res.frequencies[l]),
+                backgroundColor: colors[i % colors.length],
+                borderColor: colors[i % colors.length].replace('0.7', '1'),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'top' } },
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'Частота (%)' } } }
+        }
+    });
+}
+
+console.log("=== ВАРИАНТ 7: Beta | Gamma | V | B | Dunn | 0-2-2 ===\n");
+const testEnigma = new EnigmaMachineVariant7();
+testEnigma.setPositions('A', 'C', 'C');
+console.log(`SOSNOVETSMARIAIGOREVNA → ${testEnigma.encryptText("SOSNOVETSMARIAIGOREVNA")}`);
+console.log(`HELLO → ${testEnigma.encryptText("HELLO")}`);
+</script>
+</body>
+</html>

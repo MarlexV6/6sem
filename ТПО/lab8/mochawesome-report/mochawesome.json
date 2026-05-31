@@ -1,0 +1,530 @@
+{
+  "stats": {
+    "suites": 5,
+    "tests": 5,
+    "passes": 1,
+    "pending": 2,
+    "failures": 2,
+    "start": "2026-05-28T07:03:35.997Z",
+    "end": "2026-05-28T07:10:36.765Z",
+    "duration": 420768,
+    "testsRegistered": 8,
+    "passPercent": 16.666666666666664,
+    "pendingPercent": 25,
+    "other": 4,
+    "hasOther": true,
+    "skipped": 3,
+    "hasSkipped": true
+  },
+  "results": [
+    {
+      "uuid": "98b869a1-ff9b-4a51-856a-e949ca8a197a",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4205a8ae-83c3-4cf5-bbb6-6103d31d22ea",
+          "title": "Authorization Tests",
+          "fullFile": "D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\auth.test.js",
+          "file": "\\tests\\auth.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Authorization Tests\"",
+              "fullTitle": "Authorization Tests \"before all\" hook in \"Authorization Tests\"",
+              "timedOut": false,
+              "duration": 5826,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();",
+              "err": {},
+              "uuid": "907a3bca-64c1-4867-9775-2add6c2824f0",
+              "parentUUID": "4205a8ae-83c3-4cf5-bbb6-6103d31d22ea",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook for \"Skipped test example\"",
+              "fullTitle": "Authorization Tests \"after all\" hook for \"Skipped test example\"",
+              "timedOut": true,
+              "duration": 60005,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {
+                "message": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\auth.test.js)",
+                "estack": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\auth.test.js)\n    at listOnTimeout (node:internal/timers:581:17)\n    at process.processTimers (node:internal/timers:519:7)",
+                "diff": null
+              },
+              "uuid": "d656f228-54d1-4fec-8214-aead745ea3f0",
+              "parentUUID": "4205a8ae-83c3-4cf5-bbb6-6103d31d22ea",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Login to Todoist",
+              "fullTitle": "Authorization Tests Login to Todoist",
+              "timedOut": true,
+              "duration": 60013,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const loginPage = new LoginPage(driver);\n        await loginPage.login(\n            TEST_EMAIL,\n            TEST_PASSWORD\n        );\n        await driver.sleep(5000);\n        let currentUrl = await driver.getCurrentUrl();\n        expect(currentUrl).to.include('/app');\n        await printCookies(driver);\n        await saveScreenshot(driver, 'authorization');",
+              "err": {
+                "message": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\auth.test.js)",
+                "estack": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\auth.test.js)\n    at listOnTimeout (node:internal/timers:581:17)\n    at process.processTimers (node:internal/timers:519:7)",
+                "diff": null
+              },
+              "uuid": "9fc43adb-e05f-48ed-9e18-64b421d02c03",
+              "parentUUID": "4205a8ae-83c3-4cf5-bbb6-6103d31d22ea",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Skipped test example",
+              "fullTitle": "Authorization Tests Skipped test example",
+              "timedOut": false,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "2caacab6-4542-4c57-b2b8-518faf52626e",
+              "parentUUID": "4205a8ae-83c3-4cf5-bbb6-6103d31d22ea",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "9fc43adb-e05f-48ed-9e18-64b421d02c03"
+          ],
+          "pending": [
+            "2caacab6-4542-4c57-b2b8-518faf52626e"
+          ],
+          "skipped": [],
+          "duration": 60013,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        },
+        {
+          "uuid": "ede9ccd9-4e9c-4d25-9c98-f7106212b927",
+          "title": "Checkbox and Radio Tests",
+          "fullFile": "D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\checkboxRadio.test.js",
+          "file": "\\tests\\checkboxRadio.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Checkbox and Radio Tests\"",
+              "fullTitle": "Checkbox and Radio Tests \"before all\" hook in \"Checkbox and Radio Tests\"",
+              "timedOut": false,
+              "duration": 6022,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();",
+              "err": {},
+              "uuid": "c2a2dc50-9680-4906-b789-09fcb7ac2f2d",
+              "parentUUID": "ede9ccd9-4e9c-4d25-9c98-f7106212b927",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Checkbox and Radio Tests\"",
+              "fullTitle": "Checkbox and Radio Tests \"after all\" hook in \"Checkbox and Radio Tests\"",
+              "timedOut": false,
+              "duration": 1000,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "ef44e84e-08d0-4779-8037-e145daa16594",
+              "parentUUID": "ede9ccd9-4e9c-4d25-9c98-f7106212b927",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Checkbox test",
+              "fullTitle": "Checkbox and Radio Tests Checkbox test",
+              "timedOut": true,
+              "duration": 60016,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\n            'https://demoqa.com/checkbox'\n        );\n        let toggle = await driver.wait(\n            until.elementLocated(\n                By.css('button[title=\"Toggle\"]')\n            ),\n            10000\n        );\n        await toggle.click();\n        let desktopCheckbox = await driver.findElement(\n            By.css(\n                'ol.rct-tree ol li:first-child span.rct-checkbox'\n            )\n        );\n        await desktopCheckbox.click();\n        let result = await driver.findElement(\n            By.id('result')\n        );\n        let text = await result.getText();\n        expect(text.toLowerCase()).to.include('desktop');",
+              "err": {
+                "message": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\checkboxRadio.test.js)",
+                "estack": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\checkboxRadio.test.js)\n    at listOnTimeout (node:internal/timers:581:17)\n    at process.processTimers (node:internal/timers:519:7)",
+                "diff": null
+              },
+              "uuid": "e699d4d2-8065-4a74-9b15-dca1cd7de79e",
+              "parentUUID": "ede9ccd9-4e9c-4d25-9c98-f7106212b927",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Radio button test",
+              "fullTitle": "Checkbox and Radio Tests Radio button test",
+              "timedOut": false,
+              "duration": 26192,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\n            'https://demoqa.com/radio-button'\n        );\n        let yesRadio = await driver.wait(\n            until.elementLocated(\n                By.css('label[for=\"yesRadio\"]')\n            ),\n            10000\n        );\n        await yesRadio.click();\n        let result = await driver.findElement(\n            By.css('span.text-success')\n        );\n        let text = await result.getText();\n        expect(text).to.equal('Yes');",
+              "err": {},
+              "uuid": "ee217d53-5a58-4184-828d-59c9fcfa99de",
+              "parentUUID": "ede9ccd9-4e9c-4d25-9c98-f7106212b927",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Skipped example",
+              "fullTitle": "Checkbox and Radio Tests Skipped example",
+              "timedOut": false,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "bd7438d1-0966-45df-bdea-7127593432da",
+              "parentUUID": "ede9ccd9-4e9c-4d25-9c98-f7106212b927",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ee217d53-5a58-4184-828d-59c9fcfa99de"
+          ],
+          "failures": [
+            "e699d4d2-8065-4a74-9b15-dca1cd7de79e"
+          ],
+          "pending": [
+            "bd7438d1-0966-45df-bdea-7127593432da"
+          ],
+          "skipped": [],
+          "duration": 86208,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        },
+        {
+          "uuid": "4bf4628f-f43f-4cc0-a008-dc96d446a553",
+          "title": "E2E Tests",
+          "fullFile": "D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\e2e.test.js",
+          "file": "\\tests\\e2e.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook for \"Create project -> add task -> complete task\"",
+              "fullTitle": "E2E Tests \"before all\" hook for \"Create project -> add task -> complete task\"",
+              "timedOut": false,
+              "duration": 77103,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();\n        const loginPage = new LoginPage(driver);\n        await loginPage.login(\n            TEST_EMAIL,\n            TEST_PASSWORD\n        );\n        await driver.sleep(5000);",
+              "err": {
+                "message": "ElementClickInterceptedError: Element <button class=\"_19abae45 _8c75067a nMvBYTM vMZrR9j _3930afa0 _7ea1378e _2d084671\" type=\"submit\"> is not clickable at point (350,606) because another element <div class=\"cdn-failback-error cdn-failback-error--show\"> obscures it",
+                "estack": "ElementClickInterceptedError: Element <button class=\"_19abae45 _8c75067a nMvBYTM vMZrR9j _3930afa0 _7ea1378e _2d084671\" type=\"submit\"> is not clickable at point (350,606) because another element <div class=\"cdn-failback-error cdn-failback-error--show\"> obscures it\n    at Object.throwDecodedError (node_modules\\selenium-webdriver\\lib\\error.js:523:15)\n    at parseHttpResponse (node_modules\\selenium-webdriver\\lib\\http.js:526:13)\n    at Executor.execute (node_modules\\selenium-webdriver\\lib\\http.js:458:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Driver.execute (node_modules\\selenium-webdriver\\lib\\webdriver.js:745:17)\n    at async LoginPage.clickContinue (pages\\LoginPage.js:32:9)\n    at async LoginPage.login (pages\\LoginPage.js:61:9)\n    at async Context.<anonymous> (tests\\e2e.test.js:24:9)",
+                "diff": null
+              },
+              "uuid": "b8c8c2e9-d8cd-4d7b-940a-b408130a26d7",
+              "parentUUID": "4bf4628f-f43f-4cc0-a008-dc96d446a553",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"E2E Tests\"",
+              "fullTitle": "E2E Tests \"after all\" hook in \"E2E Tests\"",
+              "timedOut": false,
+              "duration": 929,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "2e448465-b609-4c54-9582-6454781f2f46",
+              "parentUUID": "4bf4628f-f43f-4cc0-a008-dc96d446a553",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Create project -> add task -> complete task",
+              "fullTitle": "E2E Tests Create project -> add task -> complete task",
+              "timedOut": false,
+              "duration": 0,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const projectPage = new ProjectPage(driver);\n        const taskPage = new TaskPage(driver);\n        const projectName =\n            'E2E Project ' + Date.now();\n        const taskName =\n            'E2E Task ' + Date.now();\n        await projectPage.createProject(projectName);\n        await driver.sleep(3000);\n        let projectResult =\n            await projectPage.isProjectDisplayed(projectName);\n        expect(projectResult).to.equal(true);\n        await taskPage.addTask(taskName);\n        await driver.sleep(3000);\n        let taskResult =\n            await taskPage.isTaskDisplayed(taskName);\n        expect(taskResult).to.equal(true);\n        await taskPage.completeTask();\n        await driver.sleep(3000);",
+              "err": {},
+              "uuid": "ea4751d1-3281-4b6c-9922-acee74bef063",
+              "parentUUID": "4bf4628f-f43f-4cc0-a008-dc96d446a553",
+              "isHook": false,
+              "skipped": true
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [
+            "ea4751d1-3281-4b6c-9922-acee74bef063"
+          ],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 90000
+        },
+        {
+          "uuid": "04811840-786a-4e1e-a573-c1792e655061",
+          "title": "Project Tests",
+          "fullFile": "D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\project.test.js",
+          "file": "\\tests\\project.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook for \"Create new project\"",
+              "fullTitle": "Project Tests \"before all\" hook for \"Create new project\"",
+              "timedOut": true,
+              "duration": 60092,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();\n        const loginPage = new LoginPage(driver);\n        await loginPage.login(\n            TEST_EMAIL,\n            TEST_PASSWORD\n        );\n        await driver.sleep(5000);",
+              "err": {
+                "message": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\project.test.js)",
+                "estack": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\project.test.js)\n    at listOnTimeout (node:internal/timers:581:17)\n    at process.processTimers (node:internal/timers:519:7)",
+                "diff": null
+              },
+              "uuid": "acb78b08-56ac-4c45-987f-f83d69498f2c",
+              "parentUUID": "04811840-786a-4e1e-a573-c1792e655061",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Project Tests\"",
+              "fullTitle": "Project Tests \"after all\" hook in \"Project Tests\"",
+              "timedOut": false,
+              "duration": 2427,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "13957f80-faaa-4c44-a6d8-ce6aa6682426",
+              "parentUUID": "04811840-786a-4e1e-a573-c1792e655061",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Create new project",
+              "fullTitle": "Project Tests Create new project",
+              "timedOut": false,
+              "duration": 0,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const projectPage = new ProjectPage(driver);\n        const projectName =\n            'Test Project ' + Date.now();\n        await projectPage.createProject(projectName);\n        await driver.sleep(3000);\n        let result =\n            await projectPage.isProjectDisplayed(projectName);\n        expect(result).to.equal(true);",
+              "err": {},
+              "uuid": "3bd4ec8a-df06-4e67-ab79-91cc83505969",
+              "parentUUID": "04811840-786a-4e1e-a573-c1792e655061",
+              "isHook": false,
+              "skipped": true
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [
+            "3bd4ec8a-df06-4e67-ab79-91cc83505969"
+          ],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        },
+        {
+          "uuid": "992ff0ad-47b8-4021-89dd-77ce3a715f78",
+          "title": "Task Tests",
+          "fullFile": "D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\task.test.js",
+          "file": "\\tests\\task.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook for \"Add new task\"",
+              "fullTitle": "Task Tests \"before all\" hook for \"Add new task\"",
+              "timedOut": true,
+              "duration": 60107,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();\n        const loginPage = new LoginPage(driver);\n        await loginPage.login(\n            TEST_EMAIL,\n            TEST_PASSWORD\n        );\n        await driver.sleep(5000);",
+              "err": {
+                "message": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\task.test.js)",
+                "estack": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (D:\\Третий курс\\6sem\\ТПО\\lab8\\tests\\task.test.js)\n    at listOnTimeout (node:internal/timers:581:17)\n    at process.processTimers (node:internal/timers:519:7)",
+                "diff": null
+              },
+              "uuid": "25fd0f6b-906e-471c-adfe-9282e9f340e3",
+              "parentUUID": "992ff0ad-47b8-4021-89dd-77ce3a715f78",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Task Tests\"",
+              "fullTitle": "Task Tests \"after all\" hook in \"Task Tests\"",
+              "timedOut": false,
+              "duration": 1011,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "96aa1ed7-5df0-4bf6-9a8d-53f365b48ec8",
+              "parentUUID": "992ff0ad-47b8-4021-89dd-77ce3a715f78",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Add new task",
+              "fullTitle": "Task Tests Add new task",
+              "timedOut": false,
+              "duration": 0,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const taskPage = new TaskPage(driver);\n        const taskName =\n            'Test Task ' + Date.now();\n        await taskPage.addTask(taskName);\n        await driver.sleep(3000);\n        let result =\n            await taskPage.isTaskDisplayed(taskName);\n        expect(result).to.equal(true);",
+              "err": {},
+              "uuid": "08e0659d-5f64-48ca-a460-49692d77607b",
+              "parentUUID": "992ff0ad-47b8-4021-89dd-77ce3a715f78",
+              "isHook": false,
+              "skipped": true
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [
+            "08e0659d-5f64-48ca-a460-49692d77607b"
+          ],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}

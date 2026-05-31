@@ -1,0 +1,11 @@
+<h1>Телефонный справочник</h1>
+
+<div class="contacts-list">
+    {{#each contacts}}
+        {{> contactRow}}
+    {{/each}}
+</div>
+
+<div class="actions">
+    <a href="/Add" class="btn-add">Добавить</a>
+</div>

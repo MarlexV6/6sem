@@ -1,0 +1,17 @@
+{
+  "name": "lab18",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "18-01.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "oracledb": "^6.10.0",
+    "sequelize": "^6.37.8",
+    "tedious": "^19.2.1"
+  }
+}

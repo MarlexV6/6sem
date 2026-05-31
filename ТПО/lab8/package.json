@@ -1,0 +1,23 @@
+
+{
+  "name": "selenium-pom-lab8",
+  "version": "1.0.0",
+  "description": "Lab 8 - Selenium + Page Object Model",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha tests/*.test.js --reporter mochawesome",
+    "test:chrome": "cross-env BROWSER=chrome mocha tests/*.test.js --reporter mochawesome",
+    "test:firefox": "cross-env BROWSER=firefox mocha tests/*.test.js --reporter mochawesome",
+    "test:auth": "mocha tests/auth.test.js --reporter mochawesome",
+    "test:project": "mocha tests/project.test.js --reporter mochawesome"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.21.0"
+  },
+  "devDependencies": {
+    "chai": "^4.4.1",
+    "cross-env": "^7.0.3",
+    "mocha": "^10.4.0",
+    "mochawesome": "^7.1.3"
+  }
+}
